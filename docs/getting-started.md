@@ -1,10 +1,35 @@
 # Getting started
 
-## Build and start
+[Documentation index](index.md)
 
-Use macOS 26 or later with a logged-in desktop session. Build with Swift 6.4 or later:
+## Requirements
+
+- macOS 26 or later with a logged-in desktop session
+- Apple silicon for Homebrew installs
+- Swift 6.4 or later when building from source
+
+## Installation
+
+### Homebrew
+
+Install the latest release with [Homebrew](https://brew.sh):
 
 ```sh
+brew tap starkwm/formulae
+brew install starkwm/formulae/sborders
+```
+
+Start it now and at login:
+
+```sh
+brew services start sborders
+```
+
+### Build from source
+
+```sh
+git clone https://github.com/starkwm/sborders.git
+cd sborders
 make build
 .build/debug/sborders start
 ```
@@ -18,25 +43,25 @@ make release
 .build/release/sborders start
 ```
 
-You can copy that binary to a directory on your PATH. When using a service manager, run `sborders start` as your desktop user in the graphical login session. Do not run it as root. A Homebrew formula is not published by this checkout.
+You can copy that binary to a directory on your `PATH`. When using a service manager, run `sborders start` as your desktop user in the graphical login session. Do not run it as root.
 
 ## Configuration
 
-At startup, sborders looks for `~/.config/sborders/config.jsonc`, then `config.json`. If neither exists, it starts with built-in defaults and watches `config.json`. To create a JSONC file after that first startup, restart the daemon so it selects the new path.
+At startup, `sborders` looks for `~/.config/sborders/config.jsonc`, then `config.json`. If neither exists, it starts with built-in defaults and watches `config.json`. To create a JSONC file after that first startup, restart the daemon so it selects the new path.
 
 Create the configuration directory and copy the example before starting:
 
 ```sh
 mkdir -p ~/.config/sborders
 cp examples/sample/config.jsonc ~/.config/sborders/config.jsonc
-.build/debug/sborders validate
-.build/debug/sborders start
+sborders validate
+sborders start
 ```
 
 To select a different file:
 
 ```sh
-.build/debug/sborders start --config /path/to/config.jsonc
+sborders start --config /path/to/config.jsonc
 ```
 
 A missing explicit file or invalid startup configuration stops startup. During operation, invalid edits keep the last valid settings. [Configuration](configuration.md) explains precedence and reloads.
