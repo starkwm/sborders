@@ -1,6 +1,6 @@
 # sborders
 
-Stark Borders for macOS.
+Window borders for macOS.
 
 `sborders` draws configurable borders around application windows, follows focus and window movement, and reloads JSONC configuration while running. It works alongside any macOS window manager.
 
