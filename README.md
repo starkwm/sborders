@@ -1,3 +1,7 @@
+<p align="center">
+    <img src="docs/sborders-banner.png" alt="sborders" width="600">
+</p>
+
 # sborders
 
 Window borders for macOS.
